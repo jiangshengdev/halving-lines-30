@@ -122,33 +122,58 @@ needs = ["Batch11"]
 
 [[lean_lib]]
 name = "Batch13"
-roots = ["Sharp.AlignG672", "Sharp.BoxK10"]
+roots = ["Sharp.AlignG672"]
 needs = ["Batch12"]
 
 [[lean_lib]]
 name = "Batch14"
-roots = ["Sharp.T11a", "Sharp.T11b", "Sharp.T11c"]
+roots = ["Sharp.BoxK10"]
 needs = ["Batch13"]
 
 [[lean_lib]]
 name = "Batch15"
-roots = ["Sharp.T12a", "Sharp.T12Center"]
+roots = ["Sharp.T11a", "Sharp.T11b", "Sharp.T11c"]
 needs = ["Batch14"]
 
 [[lean_lib]]
 name = "Batch16"
-roots = ["Sharp.T12b", "Sharp.T12f"]
+roots = ["Sharp.T12a"]
 needs = ["Batch15"]
 
 [[lean_lib]]
 name = "Batch17"
-roots = ["Sharp.T12c", "Sharp.T12d", "Sharp.T12e"]
+roots = ["Sharp.T12Center"]
 needs = ["Batch16"]
 
 [[lean_lib]]
 name = "Batch18"
-roots = ["Sharp.W11LeftPages", "Sharp.W11MidPages"]
+roots = ["Sharp.T12b"]
 needs = ["Batch17"]
+
+[[lean_lib]]
+name = "Batch19"
+roots = ["Sharp.T12f"]
+needs = ["Batch18"]
+
+[[lean_lib]]
+name = "Batch20"
+roots = ["Sharp.T12c", "Sharp.T12d"]
+needs = ["Batch19"]
+
+[[lean_lib]]
+name = "Batch21"
+roots = ["Sharp.T12e"]
+needs = ["Batch20"]
+
+[[lean_lib]]
+name = "Batch22"
+roots = ["Sharp.W11LeftPages"]
+needs = ["Batch21"]
+
+[[lean_lib]]
+name = "Batch23"
+roots = ["Sharp.W11MidPages"]
+needs = ["Batch22"]
 
 [[lean_lib]]
 name = "Challenge"
@@ -157,4 +182,4 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
-needs = ["Batch18"]
+needs = ["Batch23"]
