@@ -1,5 +1,8 @@
 # What the verifier checks
 
+> Historical release instructions for [e1664c05](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc). Use the [branch instructions](../README.md) for the Palomar comparison.
+
+
 Use `env -u CI ./verify.sh` from the repository root. It checks [all release files](../SHA256SUMS) except the checksum file itself. Record `sha256sum SHA256SUMS` separately or pin the Git commit. An unsigned manifest alone cannot authenticate a source. Use a disposable environment because building runs source code.
 
 The [driver](../lean/tools/verify.py) copies only the [listed inputs](inputs.sha256) into an empty directory, fetches the nine Git revisions in the lock file, checks their tracked status, and builds the base modules with Lake. It checks the pinned Lean version, disables automatic cache downloads and clears inherited Lean search paths. The [workflow](../.github/workflows/verify-h30.yml) also checks the official Linux archive digest. The pinned [Mathlib tactic](https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Tactic/Says.lean#L90-L100) tests whether `CI` exists, even if empty. The wrapper removes it before building dependencies.

@@ -15,3 +15,5 @@ This work adapts the [H28 Lean code and verification tools](https://github.com/j
 ## Build dependencies
 
 The toolchain and dependencies are obtained separately. The [lock file](lean/lake-manifest.json) identifies the package revisions. See [upstream licenses](audit/dependencies.md). The official Lean distribution contains its own LICENSE and LICENSES files.
+
+The Palomar branch adapts the bounded numeral reader, comparison procedure and workflow layout of the same H28 MIT snapshot. Its additional packed tables are lossless representations of this project's numerical certificates.

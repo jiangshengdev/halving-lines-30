@@ -17,3 +17,7 @@ The [current audit](audit/README.md) records the machine checks for Lean 4.37.0.
 The batches overlap. Their counts cannot be added to obtain a count of distinct declarations. Separate AI checks do not supply a second kernel or human validation of the formal statement. Naming tools implies no endorsement.
 
 Adam Henriksson supplied the previously published lower-bound construction through his paper. See [credits and terms](NOTICE.md). Cite the project with its exact Git commit or the SHA-256 of `SHA256SUMS`. For a correction, identify the theorem, source location and reproducible issue. Omit account details and credentials.
+
+## Palomar comparison branch
+
+OpenAI Codex prepared the separate statement, solution wrapper, dictionary encoding, verification tooling and metadata for this branch. The reviews above concerned the original argument. They do not constitute a review of this packaging, an endorsement by any named system, or a human certification.

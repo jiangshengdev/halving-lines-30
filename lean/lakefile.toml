@@ -1,6 +1,7 @@
 name = "halving30"
 version = "0.1.0"
-defaultTargets = ["H30"]
+defaultTargets = ["Challenge", "Solution"]
+moreLeanArgs = ["-s65536", "-DElab.async=false"]
 
 [leanOptions]
 autoImplicit = false
@@ -15,3 +16,18 @@ name = "H28"
 
 [[lean_lib]]
 name = "H30"
+
+[[lean_lib]]
+name = "PageReader"
+precompileModules = true
+
+[[lean_lib]]
+name = "Sharp"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
