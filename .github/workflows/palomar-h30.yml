@@ -1,22 +1,46 @@
-name: Read previous Palomar build diagnostics only
+name: Palomar H30 mechanical preflight
 on:
   push:
     branches: ['palomar/h30']
 permissions:
-  actions: read
+  contents: read
 jobs:
-  report:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"lean","comparator_config_path":"lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  receipt:
+    name: Display bounded evidence from the mechanical report
+    needs: palomar-preflight
+    if: always()
     runs-on: ubuntu-24.04
+    permissions:
+      actions: read
     steps:
-      - name: Inspect the failed build for 3017a78 without rebuilding
+      - name: Show the verdict and any diagnostics from this run
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18029714090/zip" > report.zip
-          echo '5f87f6fb7d67dfa232bdef59b9b0ccbbf864f768b69caea4ac76555552d54eea  report.zip' | sha256sum -c
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" > artifacts.json
+          id=$(jq -er '[.artifacts[] | select(.name=="mechanical-report-preflight001")] | if length == 1 then .[0].id else error("Expected one report") end' artifacts.json)
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > report.zip
           python3 - <<'PY'
-          import json,zipfile
-          report=json.loads(zipfile.ZipFile("report.zip").read("mechanical-report.json"))
-          for key in ["stage","errors","build_error_excerpts","build_log_tail"]:
-              print("DIAGNOSTIC",key,json.dumps(report.get(key))[-12000:])
+          import hashlib, json, zipfile
+          data = zipfile.ZipFile("report.zip").read("mechanical-report.json")
+          print("Report SHA-256", hashlib.sha256(data).hexdigest())
+          r = json.loads(data)
+          for k in ("status", "stage", "last_active_stage", "errors", "warnings",
+                    "comparator", "kernels", "kernel_attempts", "build_error_excerpts",
+                    "comparator_log_tail", "build_log_tail"):
+              if k in r:
+                  print("Evidence", k, json.dumps(r[k], ensure_ascii=True)[-9000:])
+          if r["status"] != "pass" or r["stage"] != "complete":
+              raise SystemExit("Mechanical verification incomplete")
           PY

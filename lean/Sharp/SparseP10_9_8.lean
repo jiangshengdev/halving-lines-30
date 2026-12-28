@@ -12,6 +12,7 @@ set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 0
 set_option maxRecDepth 8192
+set_option shiftLeft.threshold 67108864
 namespace H30.Cert.Sparse.P10_9_8
 open H30.Finite H30.Dry
 
