@@ -11,6 +11,7 @@ namespace H30.Cert.W11Left
 open W11 H30.Finite
 set_option maxHeartbeats 0
 set_option maxRecDepth 65536
+set_option shiftLeft.threshold 67108864
 
 theorem c19 : Book 3 7 p19 [] := by
   apply combine
