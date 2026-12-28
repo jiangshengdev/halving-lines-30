@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Cite the formalization with its commit hash or the SHA-256 of SHA256SUMS. Cite Henriksson separately for the construction."
+type: software
+title: "The maximum number of halving lines on 30 points"
+authors:
+  - family-names: "Jiang"
+    given-names: "Sheng"
+version: "1.0.0"
+repository-code: "https://github.com/jiangshengdev/halving-lines-30"
+abstract: "AI-generated Lean 4 proof of the maximum of 70 distinct halving lines for 30 real planar points in general position, with a matching result for reversal words. No human peer review."
+keywords:
+  - halving lines
+  - discrete geometry
+  - Lean 4
+references:
+  - type: preprint
+    title: "A Counterexample to the Halving-Line Conjecture for Straight-Line Crossing Minimizers"
+    authors:
+      - family-names: "Henriksson"
+        given-names: "Adam"
+    year: 2026
+    url: "https://hexagonmath.org/2612.07622v1"

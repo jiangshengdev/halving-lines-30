@@ -1,0 +1,21 @@
+exact 98 direct reports
+H30.Budget.verified  |  Quot.sound, propext  =>  Classical.choice, Quot.sound, propext
+H30.Cert.Meter.meet  |  Quot.sound, propext  =>  Classical.choice, Quot.sound, propext
+H30.Align.Check.fast_sound  |  Quot.sound, propext  =>  Classical.choice, Quot.sound, propext
+H30.Align.Check.complete  |  none  =>  Classical.choice, propext
+H30.Join.end_checked  |  none  =>  Classical.choice, propext
+H30.Join.adjustment_checked  |  none  =>  Classical.choice, propext
+H30.Join.row_checks  |  none  =>  Classical.choice, propext
+H30.endpoints_verified  |  Quot.sound, propext  =>  Classical.choice, Quot.sound, propext
+H30.counts_verified  |  propext  =>  Classical.choice, propext
+H30.Cert.Controls.reject_first_price  |  propext  =>  Classical.choice, Quot.sound, propext
+H30.Cert.Controls.reject_digit_link  |  propext  =>  Classical.choice, Quot.sound, propext
+H30.Cert.Controls.reject_smaller_ceiling  |  propext  =>  Classical.choice, propext
+H30.Cert.Controls.reject_missing_ticket  |  propext  =>  Classical.choice, propext
+windows 5 direct reports
+H30.Review.six  |  none  =>  Classical.choice, propext
+H30.Review.all49  |  none  =>  Classical.choice, propext
+H30.Review.included  |  none  =>  Classical.choice, propext
+H30.Review.comparison  |  none  =>  Classical.choice, propext
+H30.Review.impossible  |  Quot.sound, propext  =>  Classical.choice, Quot.sound, propext
+literal 7 direct reports

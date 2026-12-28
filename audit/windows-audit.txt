@@ -1,0 +1,58 @@
+word_upper70 dependency closure 28856, halving_lines_30_exact 32436
+present in both H30.word_upper70
+present in both H30.Word.large30
+present in both H30.Word.balance
+present in both H30.Ledger.exclude
+present in both H30.Scene.no_positive
+present in both H30.Scene.pair_gain
+present in both H30.Scene.last_group
+present in both H30.Scene.wing
+present in both H30.Scene.sorted_profile
+present in both H30.Scene.tight_bands
+present in both H30.Scene.tight_exits
+present in both H30.Scene.aligned_words
+present in both H30.Scene.align_prefix
+present in both H30.Scene.legal_move
+present in both H30.Scene.screen_move
+present in both H30.Scene.screen_start
+present in both H30.Scene.screen_end
+present in both H30.Scene.record_u
+present in both H30.Scene.record_v
+present in both H30.Scene.edge_gain
+present in both H30.Scene.edge_debit
+present in both H30.Scene.edge_ticket
+present in both H30.Leg.hidden
+present in both H30.Leg.swipe_le
+present in both H30.Align.Check.forward
+present in both H30.Align.Check.selected_ok
+present in both H30.Join.small_gain
+present in both H30.Join.end_checked
+present in both H30.Scene.free_cases
+present in both H30.Scene.free_tight
+present in both H30.Scene.mixed_bound
+present in both H30.Chain.zz_total
+present in both H30.Scene.earned_vector
+present in both H30.Scene.second_vector
+present in both H30.Scene.vector_mem
+present in both H30.Scene.ticket_lt
+present in both H30.SharpProfile.strict
+present in both H30.SharpProfile.caps
+present in both H30.Align.Check.sound
+present in both H30.Align.Check.outgoing_all
+present in both H30.Align.Check.start_unique
+present in both H30.Join.adjustment_checked
+present in both H30.Join.finish_le
+present in both H30.terminal_verified
+present in real theorem only H30.real_to_word
+present in real theorem only H30.halving_lines_30_lower
+present in real theorem only H30.Henriksson.distinct
+present in real theorem only H30.Henriksson.position
+present in real theorem only H30.Henriksson.count
+separate from both H30.Join.rows
+separate from both H30.Join.row_checks
+separate from both H30.residual_verified
+'H30.Review.six' depends on axioms: [propext, Classical.choice]
+'H30.Review.all49' depends on axioms: [propext, Classical.choice]
+'H30.Review.included' depends on axioms: [propext, Classical.choice]
+'H30.Review.comparison' depends on axioms: [propext, Classical.choice]
+'H30.Review.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+Kernel replay from an empty environment, 1633 declarations
+verified H30.Review.six  axioms #[Classical.choice, propext]
+verified H30.Review.all49  axioms #[Classical.choice, propext]
+verified H30.Review.included  axioms #[Classical.choice, propext]
+verified H30.Review.comparison  axioms #[Classical.choice, propext]
+verified H30.Review.impossible  axioms #[propext, Quot.sound, Classical.choice]

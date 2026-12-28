@@ -1,0 +1,25 @@
+H30.Literal.to_sweep {n : ℕ} {q : List ℕ} (V : H30.Literal.Reversal n q) :
+  ∃ w, ∀ (g : ℕ), (H30.Word.count w fun i => i = g) = List.count g q
+'H30.Literal.to_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Literal.to_sweep30 (q : List ℕ) (size : q.length = 435) (finish : ∀ x < 30, H30.Literal.pos 30 q 435 x + x = 29) :
+  ∃ w, ∀ (g : ℕ), (H30.Word.count w fun i => i = g) = List.count g q
+'H30.Literal.to_sweep30' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.word_upper70 {α : Type} {s : Finset α} (w : H30.Sweep s) (n : s.card = 30) : (H30.Word.count w fun g => g = 15) ≤ 70
+'H30.word_upper70' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem H30.Literal.list_upper70 : ∀ (q : List ℕ),
+  q.length = 435 → (∀ x < 30, H30.Literal.pos 30 q 435 x + x = 29) → List.count 15 q ≤ 70 :=
+fun q size finish =>
+  Exists.casesOn (H30.Literal.to_sweep30 q size finish) fun w same =>
+    Eq.mpr (id (congrArg (fun _a => _a ≤ 70) (Eq.symm (same 15)))) (H30.word_upper70 w (Finset.card_range 30))
+'H30.Literal.list_upper70' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Literal.from_sweep {α : Type} {s : Finset α} (w : H30.Sweep s) (size : 2 ≤ s.card) :
+  ∃ q, H30.Literal.Reversal s.card q ∧ ∀ (g : ℕ), List.count g q = H30.Word.count w fun i => i = g
+'H30.Literal.from_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+H30.Literal.same_counts :
+  {p | ∃ q, q.length = 435 ∧ (∀ x < 30, H30.Literal.pos 30 q 435 x + x = 29) ∧ List.count 15 q = p} =
+    {p | ∃ β a u, a.card = 30 ∧ (H30.Word.count u fun g => g = 15) = p}
+'H30.Literal.same_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem H30.Literal.list_exact : IsGreatest
+  {p | ∃ q, q.length = 435 ∧ (∀ x < 30, H30.Literal.pos 30 q 435 x + x = 29) ∧ List.count 15 q = p} 70 :=
+Eq.mpr (id (congrArg (fun _a => IsGreatest _a 70) H30.Literal.same_counts)) H30.exact_words
+'H30.Literal.list_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
