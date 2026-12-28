@@ -1,17 +1,22 @@
-name: Palomar H30 mechanical preflight
+name: Read previous Palomar build diagnostics only
 on:
   push:
     branches: ['palomar/h30']
 permissions:
-  contents: read
+  actions: read
 jobs:
-  palomar-preflight:
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-    with:
-      repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
-      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
-      request_id: preflight001
-      mode: full
-      execution_profile: palomar-standard-v1
-      options: '{"project_path":"lean","comparator_config_path":"lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  report:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Inspect the failed build for 3017a78 without rebuilding
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/18029714090/zip" > report.zip
+          echo '5f87f6fb7d67dfa232bdef59b9b0ccbbf864f768b69caea4ac76555552d54eea  report.zip' | sha256sum -c
+          python3 - <<'PY'
+          import json,zipfile
+          report=json.loads(zipfile.ZipFile("report.zip").read("mechanical-report.json"))
+          for key in ["stage","errors","build_error_excerpts","build_log_tail"]:
+              print("DIAGNOSTIC",key,json.dumps(report.get(key))[-12000:])
+          PY
