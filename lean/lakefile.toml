@@ -21,8 +21,134 @@ name = "H30"
 name = "PageReader"
 precompileModules = true
 
+# Limit simultaneous large certificate checks on 16 GiB runners. These
+# Lake dependencies affect the build order only. No proof imports change.
 [[lean_lib]]
 name = "Sharp"
+roots = [
+  "Sharp.Address", "Sharp.Align", "Sharp.AlignAccounting", "Sharp.AlignBand",
+  "Sharp.AlignBytes", "Sharp.AlignCheck", "Sharp.AlignEndpoint", "Sharp.AlignFast",
+  "Sharp.AlignFastSound", "Sharp.AlignLocal", "Sharp.AlignModel", "Sharp.AlignSound",
+  "Sharp.AlignState", "Sharp.AlignTransition", "Sharp.AlignVerified", "Sharp.AllPrices",
+  "Sharp.Audit", "Sharp.Balance", "Sharp.Bands", "Sharp.BoxModel",
+  "Sharp.BoxMove", "Sharp.BoxPath", "Sharp.BoxSymm", "Sharp.BoxVerified",
+  "Sharp.BudgetCap", "Sharp.BudgetCheck", "Sharp.BudgetCost", "Sharp.BudgetData",
+  "Sharp.BudgetEnum", "Sharp.BudgetHints", "Sharp.Cases", "Sharp.CasesExhaust",
+  "Sharp.CasesPrep", "Sharp.Common", "Sharp.Controls", "Sharp.Core",
+  "Sharp.Dense", "Sharp.DryCells", "Sharp.DryCut", "Sharp.DryData",
+  "Sharp.DryLimit", "Sharp.DryMasks", "Sharp.DryModel", "Sharp.DryPartners",
+  "Sharp.DryPlate", "Sharp.DryResult", "Sharp.DryReverse", "Sharp.DryScene",
+  "Sharp.DrySeparation", "Sharp.DrySmall", "Sharp.DryTwelve", "Sharp.Endpoints",
+  "Sharp.Entry", "Sharp.Exact", "Sharp.FastBits", "Sharp.Guard",
+  "Sharp.JoinData", "Sharp.JoinFinal", "Sharp.JoinGain", "Sharp.JoinGlobal",
+  "Sharp.JoinModel", "Sharp.JoinNumbers", "Sharp.JoinRows", "Sharp.JoinRowsCore",
+  "Sharp.JoinSelect", "Sharp.JoinTerminal", "Sharp.JoinTests", "Sharp.JoinWing",
+  "Sharp.LargeEleven", "Sharp.LocalSmall", "Sharp.LocalSmallDone", "Sharp.LocalSmallPlan",
+  "Sharp.LowMeter", "Sharp.LowMeterModel", "Sharp.Meter", "Sharp.Mixed",
+  "Sharp.MixedCounters", "Sharp.MixedFree", "Sharp.MixedPairs", "Sharp.MixedPotential",
+  "Sharp.Packed", "Sharp.Page", "Sharp.Panel", "Sharp.Raised",
+  "Sharp.Read", "Sharp.Ready", "Sharp.Residents", "Sharp.Residual",
+  "Sharp.Row", "Sharp.RowPartner", "Sharp.Rules", "Sharp.Side",
+  "Sharp.Slice", "Sharp.SortCopy", "Sharp.SortDepth", "Sharp.SortEncode",
+  "Sharp.SortProfile", "Sharp.SortStable", "Sharp.Sparse", "Sharp.SparseRead",
+  "Sharp.Split", "Sharp.Tight", "Sharp.TightColumn", "Sharp.TightMixed",
+  "Sharp.TightRhythm", "Sharp.TightSlots", "Sharp.TightSpacing", "Sharp.TightUpdate",
+  "Sharp.Vector", "Sharp.W11", "Sharp.W11Book", "Sharp.W11Combine",
+  "Sharp.W11Left", "Sharp.W11Mask", "Sharp.W11Mid", "Sharp.W11Path",
+  "Sharp.W11Sound", "Sharp.W11Step", "Sharp.Weighted", "Sharp.WingCut",
+  "Sharp.WingForward", "Sharp.WingHeld", "Sharp.WingLow", "Sharp.WingLowModel",
+  "Sharp.WingModel", "Sharp.WingSize", "Sharp.WingSupport", "Sharp.WingTape",
+  "Sharp.WingWalk",
+]
+
+[[lean_lib]]
+name = "Batch01"
+roots = ["Sharp.W5_12_10", "Sharp.W6_12_9", "Sharp.W6_11_10"]
+
+[[lean_lib]]
+name = "Batch02"
+roots = ["Sharp.W7_12_8", "Sharp.W7_11_9", "Sharp.W7_10_10"]
+needs = ["Batch01"]
+
+[[lean_lib]]
+name = "Batch03"
+roots = ["Sharp.W8_12_7", "Sharp.W8_11_8", "Sharp.W8_10_9"]
+needs = ["Batch02"]
+
+[[lean_lib]]
+name = "Batch04"
+roots = ["Sharp.W9_9_9", "Sharp.W9_8_10", "Sharp.B9_9_9"]
+needs = ["Batch03"]
+
+[[lean_lib]]
+name = "Batch05"
+roots = ["Sharp.W9_12_6", "Sharp.W9_11_7", "Sharp.W9_10_8"]
+needs = ["Batch04"]
+
+[[lean_lib]]
+name = "Batch06"
+roots = ["Sharp.W10_9_8", "Sharp.W10_10_7"]
+needs = ["Batch05"]
+
+[[lean_lib]]
+name = "Batch07"
+roots = ["Sharp.W10_11_6", "Sharp.W10_12_5"]
+needs = ["Batch06"]
+
+[[lean_lib]]
+name = "Batch08"
+roots = ["Sharp.SparseP10_9_8", "Sharp.SparseP9_8_10", "Sharp.SparseP9_9_9"]
+needs = ["Batch07"]
+
+[[lean_lib]]
+name = "Batch09"
+roots = ["Sharp.BoxK8", "Sharp.LocalSmallBan6", "Sharp.LocalSmallBan5"]
+needs = ["Batch08"]
+
+[[lean_lib]]
+name = "Batch10"
+roots = ["Sharp.BoxK9", "Sharp.LocalSmallBan7", "Sharp.LocalSmallBan8"]
+needs = ["Batch09"]
+
+[[lean_lib]]
+name = "Batch11"
+roots = ["Sharp.AlignG681", "Sharp.AlignG771", "Sharp.AlignG861"]
+needs = ["Batch10"]
+
+[[lean_lib]]
+name = "Batch12"
+roots = ["Sharp.AlignG582", "Sharp.AlignG762", "Sharp.AlignG852"]
+needs = ["Batch11"]
+
+[[lean_lib]]
+name = "Batch13"
+roots = ["Sharp.AlignG672", "Sharp.BoxK10"]
+needs = ["Batch12"]
+
+[[lean_lib]]
+name = "Batch14"
+roots = ["Sharp.T11a", "Sharp.T11b", "Sharp.T11c"]
+needs = ["Batch13"]
+
+[[lean_lib]]
+name = "Batch15"
+roots = ["Sharp.T12a", "Sharp.T12Center"]
+needs = ["Batch14"]
+
+[[lean_lib]]
+name = "Batch16"
+roots = ["Sharp.T12b", "Sharp.T12f"]
+needs = ["Batch15"]
+
+[[lean_lib]]
+name = "Batch17"
+roots = ["Sharp.T12c", "Sharp.T12d", "Sharp.T12e"]
+needs = ["Batch16"]
+
+[[lean_lib]]
+name = "Batch18"
+roots = ["Sharp.W11LeftPages", "Sharp.W11MidPages"]
+needs = ["Batch17"]
 
 [[lean_lib]]
 name = "Challenge"
@@ -31,3 +157,4 @@ roots = ["Challenge"]
 [[lean_lib]]
 name = "Solution"
 roots = ["Solution"]
+needs = ["Batch18"]
