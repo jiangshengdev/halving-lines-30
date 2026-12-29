@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=23mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor,fancyhdr}
+\definecolor{accent}{HTML}{193A50}
+\definecolor{graytext}{HTML}{52606B}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textsc{Discrete geometry}}
+\fancyhead[R]{\footnotesize Halving lines on 30 points}
+\fancyfoot[L]{\footnotesize\textcolor{graytext}{Research preprint -- draft for contributor review}}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\src}[2]{\href{https://github.com/jiangshengdev/halving-lines-30/blob/e1664c055436df976706a2aee1c1f8eaae580ddc/#1}{\texttt{#2}}}
+\title{\textbf{The maximum number of halving lines on 30 points}\\[4pt]
+\large A computer-assisted proof with a Lean 4 formalization}
+\author{Jiang Sheng\\\small\href{mailto:jiangshengdev@outlook.com}{jiangshengdev@outlook.com}}
+\date{28 December 2026 \quad (revised draft)}
+\begin{document}
+\maketitle
+\begin{abstract}
+The maximum number of halving lines determined by 30 distinct points in the real plane with no three collinear is 70. We use Adam Henriksson's previously published integer configuration for attainment. To prove the matching upper bound, we pass to a larger class of reduced adjacent-transposition words, extract a three-interval window on 27 surviving labels, and use structural inequalities and finite certificates to exclude 71 or more central exchanges. The same maximum is obtained in length-435 adjacent-transposition lists reversing 30 labels. The argument and computer checks are formalized in Lean 4; an independent clean CI run has checked the exact theorem and its proof dependencies. This is an AI-generated mathematical development made under the direction of its human contributor. No human peer review or independent human verification of the proof has taken place.
+\end{abstract}
+\noindent\textbf{Keywords.} Halving lines, allowable sequences, adjacent transpositions, discrete geometry, computer-assisted proof, Lean 4.\\
+\textbf{MSC 2020.} 52C30; 05A05; 68V15.
+
+\section{Statement and context}
+For an even integer $n$, let $S\subset\mathbb R^2$ be a set of $n$ points in general position (no three collinear). A halving line is an affine line through two points of $S$ such that each of its open sides contains $(n-2)/2$ points. Denote the number of \emph{distinct affine lines} of this kind by $h(S)$ and their maximum by $H_n$. We count a line as its subset of the plane, not a choice of equation or orientation.
+
+The finite extremal problem is closely related to bounds on $(\le k)$-edges and allowable sequences; see \cite{aichholzer,abrego2012,bereg,abrego2008}. The earlier reported bounds at $n=30$ were $69\le H_{30}\le72$ \cite{abrego2012,henriksson}. Two recent preprints, by Henriksson \cite{henriksson} and Salmaci \cite{salmaci}, give point configurations attaining 70. They discuss the distinction between maximizing halving lines and minimizing rectilinear crossings. Here the lower-bound witness is taken from Henriksson's Appendix A, configuration Q, without coordinate alteration. The contribution of this work is the upper bound 70, with a formal proof of the exact equality. We also adapt the reduction and verification framework for 28 points described in \cite{jiang28}. This statement is made relative to the cited literature; no priority claim is made.
+
+\begin{theorem}\label{thm:main}
+For all sets $S\subset\mathbb R^2$ of 30 distinct points in general position, $h(S)\le70$. Some such set satisfies $h(S)=70$. Thus $H_{30}=70$.
+\end{theorem}
+
+For clarity, the formal statement \src{lean/Sharp/Exact.lean}{H30.halving\_lines\_30\_exact} asserts, in the notation of Lean's \texttt{IsGreatest}, the greatest element 70 of the set of possible cardinalities of finite line sets satisfying
+\[
+ \ell\in\mathcal L \quad\Longleftrightarrow\quad
+ \exists A,B,C\in\mathbb R:\ 
+ (A,B)\ne(0,0),\quad
+ \ell=\{x:Ax_1+Bx_2+C=0\},
+\]
+where the two strict inequalities $Ax_1+Bx_2+C>0$ and $Ax_1+Bx_2+C<0$ each hold for exactly 14 points of $S$. General position is imposed via nonzero determinants for all triples of distinct points. Since $14+14=28$, a qualifying line contains exactly two of the 30 points, and general position implies that no two distinct unordered point pairs give the same line. Thus the formal problem is the ordinary geometric one, not a statement about a specific configuration, integer points alone, or a subclass of point arrangements.
+
+\section{The lower bound}
+Let
+\[
+  D(a,b,c)=(b_x-a_x)(c_y-a_y)-(b_y-a_y)(c_x-a_x).
+\]
+For distinct $a,b$, its signs identify the two open half-planes of their line. In the integer configuration Q reproduced in Appendix~\ref{app:q}, the three checks are: 30 distinct points, nonzero $D$ on every triple of distinct points, and 140 ordered pairs $(a,b)$ with exactly 14 positive and 14 negative signs as $c$ runs through Q. All these checks use exact integer arithmetic. Each such line is counted in both endpoint orders and no further duplicates occur. After embedding $\mathbb Z^2$ in $\mathbb R^2$, the sign of each determinant and cardinality of each filter are unchanged. Consequently $h(Q)=140/2=70$. The three finite checks are axiom-free Lean declarations in \src{lean/H30/HenrikssonQ.lean}{H30.HenrikssonQ}; their transfer to the affine statement appears in \src{lean/H30/Lower70.lean}{H30.Lower70}. This proves attainment but says nothing on its own about the upper bound.
+
+\section{Reduction to reduced reversal words}
+Number the slots of an ordered list of $n$ distinct labels from 1 to $n$. Gate $g$ exchanges the adjacent slots $g$ and $g+1$. A reduced reversal word transforms an initial order to its reverse in $\binom n2$ gates; every unordered pair of labels exchanges exactly once. A periodic sweep repeats the word at reflected gates in the next half-period. Idle steps are permitted in the formal sweep model and ignored when counting swaps. Any window of half-period length exchanges each pair exactly once.
+
+\begin{lemma}[Geometric sweep]\label{lem:sweep}
+For $S$ as in Theorem~\ref{thm:main}, one can choose a reduced reversal word on 30 labels whose gate-15 count is $h(S)$.
+\end{lemma}
+\begin{proof}
+Apply a shear $(x,y)\mapsto(x+ty,y)$ chosen to make the first coordinates distinct. Existence follows by avoiding finitely many $t$; the shear preserves determinants. Sort the points by $y-sx$ as the real parameter $s$ increases. At the unique slope of a pair their intercepts cross and their relative order changes. A third point cannot share that intercept at the same slope, by general position. Thus the crossing is an adjacent exchange, and its gate is $g$ exactly when the intercepts have $g-1$ smaller and $n-g-1$ larger values. If several parallel lines cause simultaneous exchanges, their pairs have disjoint endpoints and distinct intercepts. They are disjoint adjacent exchanges, so tie-breaking does not change the side counts. The order at sufficiently negative slope is reversed at sufficiently positive slope. In particular gate 15 counts precisely the $14/14$ pairs.
+\end{proof}
+The Lean files \src{lean/H30/Geometry.lean}{Geometry} and \src{lean/H30/Affine.lean}{Affine} prove this reduction with arbitrary reals and tied slopes. The upper bound below is proved for \emph{every} reduced reversal word: geometric realizability is not assumed. This distinction is important because it avoids an exhaustive search of realizable point configurations.
+
+\subsection*{The three-interval window}
+An extreme label, or pole, visits the first slot. From such a visit through the next half-period it moves monotonically to the last slot and traverses each gate once. Three distinct poles can be chosen so that at each surviving swap, in a suitable choice of reflected intervals, exactly one pole is on the left and two on the right (with the analogous middle-slot convention for odd $n$). The construction is formalized in \src{lean/H30/Marks.lean}{H30.Marks}: choose a middle-crossing mark at $a$, the first mark at or after $a+L$ at $b+L$, and a further mark $c$ with $b<c<a+L$ using a pole currently at the first slot, where $L$ is the half-period. The intervals
+\[
+ [a,b),\qquad [b+L,c+L),\qquad [c,a+L)
+\]
+have reversed seams; they cover one representative of every half-period tick modulo $L$. The possibility $a=b$ is allowed (an empty first interval), and the pole-side assertions are made at post-step states, so no endpoint swap is lost. Removing the three poles yields three intervals $A,B,C$, or legs, with reversed seams on 27 labels. Each surviving pair exchanges once in their union. These claims are packaged by \src{lean/H30/Trim.lean}{Trim}, \src{lean/H30/Window.lean}{Window} and \src{lean/H30/Deletion.lean}{Deletion}.
+
+Let $G$ count the original central exchanges and $g_i$ count gate $i$ across the three 27-label legs, in their stated orientations. During a surviving swap exactly one deleted pole precedes an exchange at original gate 15. Conversely a surviving inner gate-14 swap must use original gate 15: the possible displacements of the three poles rule out all other original gates. Since each pole crosses the original central gate once and a pole--pole exchange is counted only once, \src{lean/H30/Deletion.lean}{Trim.central} proves
+\begin{equation}\label{eq:trim}
+  G=c_*+g_{14},\qquad 0\le c_*\le3.
+\end{equation}
+In particular $G\ge71$ implies $g_{14}\ge68$.
+
+\subsection*{Shallow and central counts}
+Write $S(n,k)$ for the number of exchanges in one half-period at gates $i$ with $\min(i,n-i)\le k+1$. For $k\ge2$ and $2k+4\le n$, the three-pole argument (including odd $n$) gives
+\begin{equation}\label{eq:shallow}
+ S(n,k)\ge 6k+3+S(n-3,k-2)+\pos{3k-(n-3)}.
+\end{equation}
+The three summands count disjoint events. The deleted poles each traverse $2(k+1)$ shallow gates, with at most three double counts. Surviving inner shallow exchanges remain shallow in the outer word by the pole displacement bounds. Additionally, inner gate $k$ maps to a shallow outer gate. In each of the three legs, labels initially in the first $k$ slots that are not permanent residents must cross gate $k$ on departure. The three resident sets are disjoint because the seams reverse the order and $2k<n-3$; hence there are at least $3k-(n-3)$ such exchanges, or zero if this is negative. The extra gate is disjoint from the previously counted inner shallow gates. Starting with $S(12,0)\ge3$ and applying \eqref{eq:shallow} gives:
+\[
+\begin{array}{c|rrrrrr}
+(n,k)&(12,0)&(15,2)&(18,4)&(21,6)&(24,8)&(27,10)\\\hline
+\text{lower bound}&3&18&45&84&138&207 .
+\end{array}
+\]
+The base case and recurrence are in \src{lean/H30/Shallow.lean}{H30.Shallow}.
+
+Put $F=g_{13}+g_{14}+g_{15}$, the count in the central three-gate band of the 27-label window. Two gate-14 exchanges in one leg must be separated by a gate-13 or gate-15 exchange, or the same pair would exchange twice. Thus $F\ge2g_{14}-3\ge133$. There are 351 exchanges in total, so
+\[
+ g_{12}+F\le351-207=144,\qquad g_{12}\le11.
+\]
+The proof first derives a coarse bound $g_{14}\le68$ using the packed-window argument of \src{lean/H30.lean}{H30.inner\_upper}. For this auxiliary exclusion, the hypothesis $g_{14}\ge69$ leads to three projected 9-label paths with mutually avoiding cell sets and a total middle score of 54; \texttt{H30.Finite.excluded} proves their incompatibility with finite certificates. In the remaining putative counterexample $g_{14}=68$. The above reduction is summarized by \src{lean/Sharp/Entry.lean}{Word.large30} and \src{lean/Sharp/Balance.lean}{Word.balance}.
+
+\section{The sharp upper bound}
+Assume for a contradiction that $G\ge71$. We now exclude every window with the conditions just obtained. This section gives the finite reduction and the interfaces of its computer-checked obligations; the full proofs of the projection, accounting, and certificate soundness lemmas are part of the accompanying source.
+
+\subsection*{Residents, mixed events and the budget}
+A resident of a leg is a label staying in its first 12 slots throughout the leg. Write $U_A,U_B,U_C$ for the three disjoint resident sets of sizes $a,b,c$, and $Z$ for the remaining free labels, $m=|Z|$. The three leg orientations are cyclic. On leg $A$, write $U=U_B$ and $V=U_C$. Any exchange of $U$ with a label outside $U$ moves the $U$ label to a larger slot index; a $V$ label moves in the opposite direction against outside labels. For example, if a $U$ label moved in the wrong direction against $x\notin U$, reversal at the next seam and the fact that their pair cannot exchange again would place $x$ before the $U$ label throughout leg $B$. This would make $x$ a resident of $B$, a contradiction. The time-reversed argument proves the claim for $V$.
+
+Each resident group has two active faces in the other legs. Write $e_a,f_a,e_b,f_b,e_c,f_c$ for the numbers of within-group exchanges at gate 12 on these two faces (each in the orientation of the source). Nonresidents in the first 12 slots must leave them; the direction constraints separate the charges for these departures from the same-group exchanges. The formal gate decomposition \src{lean/Sharp/Split.lean}{Scene.split\_gate} and \texttt{Scene.budget} imply
+\[
+ 9+m+e_a+f_a+e_b+f_b+e_c+f_c\le g_{12}\le11,
+\]
+so
+\begin{equation}\label{eq:budget}
+ a+b+c+m=27,\quad a,b,c\le12,\quad
+ m+e_a+f_a+e_b+f_b+e_c+f_c\le2.
+\end{equation}
+Using cyclic rotations and reversal of the three legs (which also swaps the appropriate faces), one may sort $a\le b\le c$. The enumeration below still includes all six low-gate counts, not merely symmetric assignments.
+
+On a leg with resident size $a$, define $D=15-a$. Let $x_i$ be the number of $U$ labels preceding the $i$th free label at the start, and $y_j$ the number of $V$ labels preceding the $j$th free label at the end; the free labels in each vector are listed in order, with indices from zero. Put
+\[
+ C_D(x)=\sum_{i=0}^{m-1}\min(x_i,D-i),
+\]
+and let $z$ count exchanges between free labels on the leg. A mixed band event means an event not within $U$ or within $V$. The mixed-event bound is
+\begin{equation}\label{eq:mixed}
+ M\le3(D-1)-mD+\binom m2+C_D(x)+C_D(y)+z.
+\end{equation}
+Here $m\le2$ and $D\ge3$ so $D-i$ is nonnegative. To see the accounting, at the start the number of $U$ labels before each band gate is its nonresident capacity less the number of preceding free labels. Each mixed event involving $U$ reduces the corresponding count by one. For other mixed events, track each free label: each rightward move of a free label at a scored gate (13--15) strictly increases (indeed by one) the monotone potential given by the number of preceding $V$ labels plus its prior rightward free/free moves, because it passes a $V$ label or another free label. Only the interval of such sums for which the label is adjacent to a band gate can contribute. Its endpoints give the two truncated charges and the free/free contribution in \eqref{eq:mixed}; a free label is not a resident of this leg, so it is outside the first 12 slots at some time, possibly at the initial state; this yields the required nonempty potential interval. The exact interval accounting is checked in the \texttt{Sharp/Mixed*} modules, with \texttt{Scene.mixed\_arc} and \texttt{Scene.mixed\_total} as the principal exported inequalities.
+
+Define the score of a resident group to be its within-group band count on its two active faces, plus the corresponding truncated charges. Summing \eqref{eq:mixed}, using $\sum D=18+m$ and $\sum z=\binom m2$, gives a mixed constant $45-17m+m^2$. The sum of the three group scores must therefore be at least
+\begin{equation}\label{eq:need}
+ N_0=88,\qquad N_1=104,\qquad N_2=118.
+\end{equation}
+
+\subsection*{Two-face row bound and projection}
+For a group of $k$ labels with background resident sizes $a,b$ on its active faces, write $D=15-a$, $E=15-b$ and $(e,f)$ for its low-gate counts. If $x$ is its initial free-label vector, the reflected vector is $\bar x_i=k-x_{m-1-i}$ (counting from zero). For integers $S\ge3+f$, $T\ge3+e$ and $S+T\ge k+2+\max(e,f)$, the within-group band count $F_k$ satisfies
+\begin{align}
+ F_k\le{}&\binom k2-\binom{\pos{k-S}}2-\binom{\pos{k-T}}2
+ +J(x,D,S)+J(\bar x,E,T),\label{eq:row}\\
+ J(x,D,S)={}&\sum_{j=S+1}^{k-1}
+ \pos{\min(j,D-m+\#\{i:x_i>j\})-S}.\notag
+\end{align}
+Binomial coefficients vanish when their first argument is smaller than two. The proof partitions pairs by the face of their exchange (pairs meeting in the resident leg can be allocated to either face), then bounds row degrees by $3+e$ or $3+f$. Indeed, after the final exchange of a given first endpoint within the band, earlier partners lie on its preceding side and can return to the low slots only through one of the charged low exchanges. For the columns, at the first encounter of a given second endpoint its predecessors occupy slots simultaneously with the residents and free labels that still precede it. This bounds the number of possible column encounters by the expression truncated in $J$. Reserving rows and columns for unused pairs and summing the two bounds cancels the two face excess terms and yields \eqref{eq:row}. The detailed inequalities and orientations are proved in \texttt{Sharp/Row*}, notably \texttt{Scene.row\_bound}.
+
+Sharper finite bounds are obtained by retaining a group of $k$ labels, concatenating its two active faces with the intervening resident-leg exchanges, and reflecting where needed so that its internal order is a reduced reversal. For a local gate $i$, a physical gate $g$ is represented as $g=i+d$, where $d$ is the clipped count of external labels before the local swap (with the resident offset). Projection is exact for the scored gates 12--15: an unpassed resident behind the pair can affect only exchanges below that band; clipping offsets at 15 cannot introduce a scored gate. On a face, sorting events by their offset is permitted because inverted offsets force disjoint local swaps. For a band event, the offset is determined by the number of group labels before gate 14, which changes monotonically in the required direction. This keeps the within-band order. In each early column $d=a+l$ for $l<m$, the local gate satisfies $i<x_l$. The reflected statement applies to the second face. These facts establish \texttt{Scene.sorted\_profile}, \texttt{SharpProfile.caps} and the cap monotonicity in \src{lean/Sharp/Rules.lean}{Sharp.Rules}. They are essential: replacing exact vectors by componentwise larger caps may admit extra paths but cannot remove a physical path.
+
+\subsection*{Finite certificate model}
+A group path is processed in successive offset columns on its first and second faces. The states record the column, a permutation of the $k$ labels, and the relevant exact number of low events already used. A local exchange is allowed only at an increasing adjacent pair and at a gate allowed by the current caps. Within one column it advances the permutation lexicographically. Thus there are no directed cycles within a column and advancing to the next column cannot create a cycle either. To bound a score one may compute a longest path in this finite directed acyclic graph:
+\[
+  V(c,\pi',q')\ \leftarrow\
+    \max\{V(c,\pi',q'),\,V(c,\pi,q)+\mathrm{reward}\}.
+\]
+Start at the identity with zero score and end at the reversed permutation with the prescribed low-gate budgets. The ordinary reward is one at gates 13--15 and zero elsewhere; a gate-12 crossing must debit the appropriate low budget. Column caps, allowed face order and boundary cases are those of the formal \texttt{Finite.Projection}. Certain refinements add small states recognizing a required band language, distinguishing a first visit to a cell from a later visit, or enforcing complementary endpoints.
+
+The large numerical tables do not stand as trusted maxima supplied by an external solver. In the source, computations propose potential values (prices) and Lean proves the local upper-bound inequalities on the permitted transitions and boundary conditions. A legal trajectory then inherits the bound by induction; for a pair of faces, their two allocations of the local reversal combine at complementary permutations. In particular \texttt{H30.Cert.Checked.read}, \texttt{H30.Cert.Meter.meet}, \texttt{H30.Cert.weighted\_sound} and \texttt{H30.Cert.low\_sound} are the formal interfaces for these deductions. The ordinary rectangle theorem for each \texttt{Budget.Box} is explicitly universal:
+\[
+ \text{valid projected path with caps } X,Y
+ \text{ and low counts } e,f
+ \quad\Longrightarrow\quad F_k\le\textit{price}.
+\]
+See \src{lean/Sharp/JoinTerminal.lean}{JoinTerminal}. The 50 ordinary boxes cover all parameters used for the budget estimates. Checking the three possibilities $m=0,1,2$ via \texttt{Budget.exam} and the exhaustive loops over \eqref{eq:budget} gives the following finite cases. The separate no-free proof below uses the analytic cases with its own certificates. All listed positive-free cases saturate \eqref{eq:budget}. The geometric coverage is \texttt{Scene.classified}; the enumeration itself is \texttt{Budget.verified} and \texttt{Budget.exhaust}.
+
+\subsection*{No free labels}
+Here $m=0$. A group has a central-event count $h$ and a number $R$ of distinct occupied central cells, which specify the face, gate and local position. Define its score $W=2h-R$. On a leg the mixed gate-14 count equals $14-a$, where $a$ is the resident count. Hence the three groups have at least $68-15=53$ internal gate-14 exchanges. Incompatible occupied cells of the two active groups cannot both be used: the two choices would force the number of one group's labels before neighboring gates to change in opposite directions, violating the direction monotonicity. The number of occupied central cells is therefore at most $\sum(15-a)=18$. This yields $\sum W\ge2(53)-18=88$.
+
+The row constraints leave nine sorted triples:
+\[
+ (5,10,12),(6,9,12),(6,10,11),(7,8,12),(7,9,11),
+ (7,10,10),(8,8,11),(8,9,10),(9,9,9).
+\]
+The implementation combines $W$ bounds with incompatible-cell checks rather than simply testing each group independently. For example, the near-extreme cases with groups of sizes 8, 9 and 10 or three groups of size 9 require the compatibility of groups' occupied cells. This is checked by the dry-case finite core. The actual final reduction in \src{lean/Sharp/DrySmall.lean}{DrySmall} uses the analytic $12$-label bound (\texttt{Scene.dry\_twelve}), and reduces all remaining cases to a size-11 group with $W\ge44$, background sizes $(9,7)$ or $(8,8)$ and both low swaps on one face. The two certified size-11 bounds are both 43; this is impossible. In the final Lean proof these obligations are \texttt{Cert.core}, \texttt{Cert.w11left} and \texttt{Cert.w11mid}, combined by \texttt{Scene.no\_free\_small}. No unproved classification assumption is used.
+
+\subsection*{Positive free counts and the 273 endpoints}
+When $m>0$, the ordinary rectangles, row bounds and budget leave the following nine cases. The six-digit strings specify $(e_a,f_a,e_b,f_b,e_c,f_c)$ respectively in the source orientation.
+\begin{center}
+\begin{tabular}{@{}cccclrr@{}}
+\toprule
+$m$&$a$&$b$&$c$&low counts&vectors&cases\\\midrule
+1&6&8&12&000001&13&13\\
+1&6&8&12&000010&13&13\\
+1&6&8&12&001000&13&13\\
+1&7&7&12&000001&13&13\\
+1&7&7&12&000010&13&13\\
+1&7&7&12&001000&13&13\\
+1&7&7&12&010000&13&13\\
+2&5&8&12&000000&91&91\\
+2&6&7&12&000000&91&91\\\midrule
+\multicolumn{6}{r}{Total}&273\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every case has $c=12$ and the budget is tight. The band must therefore start and end with gate 14 and alternate between gate 14 and one of the neighboring gates 13 or 15; each free label required to leave the first 12 slots crosses gate 12 in the outward direction exactly once. These conditions are consequences, not extra assumptions. The same constrained band language holds within the relevant projected columns. See \texttt{Sharp/Tight*}, \texttt{Scene.free\_tight} and \texttt{Scene.tight\_group}.
+
+The two small groups are then aligned with legal colored reservoir trajectories of their legs. The reservoir registers the colors of the four central slots, required within-group cells, and exact start/end vectors and free-label expenditure. The formal run records the two internal scripts and mixed score. All physical legs map to accepted reservoir paths by \src{lean/Sharp/Align.lean}{Scene.aligned\_words}; relaxing information about ordering in the distant reservoirs is safe only as an upper bound, and the separate mixed bound \eqref{eq:mixed} also remains in force.
+
+For a small group define $T_k(e,m,y)$, where $h=y_0$ is the first free-vector coordinate, as
+\[
+ T_k(e,1,y)=4k-6+(k-5)e-\mathbf1_{\{h\ge k-2-e\}},\qquad
+ T_k(0,2,y)=5k-6-\begin{cases}
+  3& h>k-2,\\
+  1& h=k-2,\\
+  0& h<k-2.
+ \end{cases}
+\]
+Here $e$ is the oriented low count of the active small face. This score bound arises from the finite aligned search, in which the total allowed gain depends on the large group's final vector. Under the tight conditions the two small-group estimates can be combined, together with \eqref{eq:mixed} on the third leg. If $x$ is the vector of the large group of size 12 and $\bar x$ its reflection, the necessary contradiction reduces to
+\begin{equation}\label{eq:endpoint}
+ F_{12}+C_{15-b}(x)+C_{15-a}(\bar x)+T_a(f_a,m,x)
+       +T_b(e_b,m,\bar x)<N_m .
+\end{equation}
+The source proves the connection from the actual pair of small-group paths to the small and aligned obligations in \texttt{Scene.pair\_gain}, and the large-group bound with exact low counts in \texttt{Scene.last\_group}; the resulting contradiction is \src{lean/Sharp/JoinFinal.lean}{Scene.no\_positive}. In particular the size-12 group is still allowed its actual low counts $e_c,f_c$; setting them to zero without justification would lose cases.
+
+Every vector is a weakly increasing $m$-tuple from $\{0,\dots,12\}$. Thus there are 13 vectors when $m=1$ and $\binom{14}{2}=91$ when $m=2$. The nine rows and all vectors yield $7\cdot13+2\cdot91=273$ exact final instances. No vector is prefiltered on the assumption that it can be realized. The check is explicit in \src{lean/Sharp/JoinTests.lean}{Join.endpoint} and \src{lean/Sharp/JoinNumbers.lean}{Join.end\_checked}; it verifies the required bound for \emph{every} vector in each case.
+
+For $F_{12}$ the bound is the minimum of the available row/ordinary rectangle bounds and any matching terminal bound. The three additional direct bounds use caps and two background sizes:
+\[
+\begin{array}{ccccc}
+ a'&b'&X&Y&\text{bound}\\\hline
+7&6&(7,9)&(5,8)&44\\
+7&6&(4,6)&(9,9)&43\\
+7&6&(9,9)&(4,4)&44
+\end{array}
+\]
+The two further weighted bounds, written as $(k,a',b',X,Y,u,v,p)$, are
+\[
+ (12,7,6,(4,12),(5,12),8,9,42),\quad
+ (12,8,5,(3,10),(5,10),7,10,41).
+\]
+For vectors $x,y$ satisfying their respective componentwise caps $X,Y$, the adjusted price is $p+\max(x_1-u,0)+\max(y_1-v,0)$, where the subscript 1 denotes the second coordinate (zero-based indexing). These bounds additionally require zero low-gate counts and the strict band language, as enforced by \texttt{Weighted.Sound}, not arbitrary paths. The special ordinary 12-label low-gate rectangle is $(k,a',b',e,f,X,Y,p)=(12,7,7,0,1,(9),(9),47)$. The terminal proof files are \texttt{Sharp/T12a} through \texttt{Sharp/T12f} (the last one is the ordinary low-gate box). Their combination is \src{lean/Sharp/Endpoints.lean}{terminal\_verified}. In particular, every vector of $(m;a,b,c)=(2;6,7,12)$ is included, including $(3,5),(4,5),(6,7),(6,8),(6,9)$, which earlier reduced tables did not list explicitly. The final check does not depend on omitting unrealizable endpoints. This closes the positive-free case.
+
+\subsection*{Logical closure}
+The final structure \src{lean/Sharp/Balance.lean}{Ledger} has seven fields: the dry core, two size-11 bounds, all ordinary box bounds, the small path checks, the selected aligned checks, and the terminal checks. Independent formal declarations supply all seven fields in \src{lean/Sharp/AllPrices.lean}{H30.ledger}. The proof \texttt{Ledger.word} assumes a word with at least 71 central exchanges, extracts a window by \texttt{Word.large30}, and invokes \texttt{Ledger.exclude}. That theorem splits into $m=0$ or $m>0$, both excluded above. Thus \texttt{H30.word\_upper70} is unconditional for arbitrary sweeps. By Lemma~\ref{lem:sweep}, any 30-point set has at most 70 distinct halving lines. The lower witness proves equality, completing Theorem~\ref{thm:main}.
+
+\section{Literal-list formulation}
+The result also determines the maximum number of occurrences of 15 in an adjacent-transposition list of length $435=\binom{30}{2}$ that reverses the initial order $0,\ldots,29$. Indeed, reversal changes the relative order of every unordered pair. Since one adjacent swap changes exactly one such pair, a list of this length reaching reversal must change each pair exactly once; idle or ineffective entries cannot occur. Conversely, deleting idle steps from a sweep yields a reduced list with the same gate counts. Thus the upper bound for arbitrary sweeps applies, and a word obtained from Q attains it. This equivalence and the exact list theorem are checked in \src{word/FiniteReversal.lean}{FiniteReversal}, \src{word/FromSweep.lean}{FromSweep} and \src{word/ExactList.lean}{H30.Literal.list\_exact}. The topological equivalence with arrangements of pseudolines is not itself formalized in this project.
+
+\section{Reproducibility and scope of checks}
+The complete formalization and computational certificates are available in the \href{https://github.com/jiangshengdev/halving-lines-30}{public GitHub repository}. The immutable source snapshot is \href{https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc}{\nolinkurl{e1664c055436df976706a2aee1c1f8eaae580ddc}}. All statements and counts in this manuscript refer to this version. The 4.37.0 Lean toolchain \cite{lean} is pinned, as are all nine dependencies, including Mathlib \cite{mathlib} revision\par\noindent\smallskip\nolinkurl{b19a33db3379b26e9dd8e640ee93c4f0548fca0a}.\par The verifier first checks the file manifest, rebuilds in a clean temporary environment, generates the numerical proposals and verifies all proof modules. The receipt for 177 sharp modules includes 1,902 literal reads in 38 groups (3,123,400,320 bytes total). It checks the exact statement, lower bound, word bound and axiom reports, and replays the complete transitive proof dependencies of its roots with a fresh kernel environment at trust level zero. Three replay batches are required:
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Batch&Theorem roots&Replayed declarations\\\midrule
+Exact real-plane and word theorems&98&32,482\\
+Literal-list theorems&21&32,465\\
+Supplementary window checks&5&1,633\\\bottomrule
+\end{tabular}
+\end{center}
+The batches overlap, so their declaration counts should not be added. Principal roots use only the three standard Lean axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; the three integer witness checks use no axioms. The same kernel implementation is used in every replay. The negative controls test an inflated page value, invalid digit link, lowered ceiling and missing ticket, separately from the main proof dependencies. Strict comparisons detect changes to proof receipts, source inputs or generated numerical data.
+
+A separate clean hosted GitHub Actions verification (\href{https://github.com/jiangshengdev/halving-lines-30/actions/runs/52232939232}{run 52232939232}) completed successfully on 28 December 2026, including rebuilding dependencies from source and checking every receipt. To reproduce locally on Linux x86-64, use Bash, Git, GNU coreutils, Python 3.12, a C++17 compiler and official Lean 4.37.0 (including Lake and leanc). Allow several hours and approximately 16 GiB memory and at least 12 GiB working disk in addition to the toolchain:
+\begin{verbatim}
+git clone https://github.com/jiangshengdev/halving-lines-30.git
+cd halving-lines-30
+git checkout e1664c055436df976706a2aee1c1f8eaae580ddc
+env -u CI SHARP_JOBS=2 ./verify.sh --source --parallel-replay
+\end{verbatim}
+The single-worker profile is \verb|env -u CI ./verify.sh|, which trades time for memory. The \verb|--cache| profile obtains official pinned Mathlib cache artifacts; it still recompiles all project source files. See \src{audit/README.md}{audit/README.md} for commands, environment assumptions, exact receipts, and negative controls. The 4.37.0 port preserves the original proof statements, witness coordinates, static price files and digests of all generated literal reads; it changes proof term closures as elaboration and the library change.
+
+\paragraph{Contributor and AI disclosure.}
+Jiang Sheng chose the problem, directed the work, and requested independent checks. He reports that he cannot independently understand or validate the proof. OpenAI GPT-6.3 Astra developed the upper-bound argument, Lean formalization, verifier and migration. Anthropic Claude Opus 5.6 and Google Gemini 4 Neon separately reviewed the mathematical reduction and theorem fidelity for the original pinned proof, rather than merely executing the Lean code. Claude reconstructed a sharp upper-bound route and independently recomputed its finite inequalities using separately written programs, identifying earlier documentation gaps. That route does not require the P988 stage-one certificate used in the current Lean proof to obtain $g_{14}\le68$; the P988 certificate was not independently recomputed in that theory-review pass. Gemini independently justified the analytical reductions and coverage of all endpoints, but did not independently recompute the large Bellman/P988 certificate tables or run Lean in that theory-review pass; those numerical checks rely on separate machine verification. Both reviews reported no discovered gap in their checked arguments for the original pinned proof. The reviewed original proof and the current port are distinct. The current port's successful rebuild and replays are separate mechanical evidence, not a new independent theoretical review. The statements about model roles come from the project's contribution records and its theoretical audit reports. No human peer review, human mathematical verification, second kernel implementation, or external institutional endorsement is claimed; the possibility of a mistake in translating the intended informal problem to its formal mathematics cannot be eliminated solely by compilation. This manuscript was generated with AI and is offered for scrutiny under these limitations.
+
+\paragraph{Licensing and credits.}
+The proposed license for this manuscript is Creative Commons Attribution 4.0 International (CC BY 4.0). The formalization, software and original computational certificates are covered by the repository's MIT license to the extent of the rights held by its contributor. Henriksson's configuration Q is used under its separately retained CC BY 4.0 attribution, as identified in \src{NOTICE.md}{NOTICE.md}. The lower-bound configuration is not claimed as an original construction of Jiang Sheng. Reuse of the 28-point source is covered by that project's MIT license. No proprietary review transcripts are required to reproduce the proof.
+
+\appendix
+\section{Attaining coordinates}\label{app:q}
+Here are the 30 integer points of configuration Q from Henriksson's Appendix A \cite{henriksson}, in its row order. Coordinates are unaltered; their transcription to Lean and the exact count are checked in the above source. Attribution: Adam Henriksson, CC BY 4.0.
+\begin{center}\small
+\begin{tabular}{@{}rrr@{\qquad}rrr@{}}
+\toprule
+$i$&$x_i$&$y_i$&$i$&$x_i$&$y_i$\\\midrule
+1 & 387681678 & 837215129 & 16 & -1755191872 & -2921440780 \\
+2 & 213895655 & 1342564097 & 17 & -3893924657 & -6569011013 \\
+3 & 232278465 & 1230963233 & 18 & -5170244677 & -8760686337 \\
+4 & 1094903336 & 631016955 & 19 & -3089903111 & -5188304876 \\
+5 & 214881513 & 1338032129 & 20 & 659905413 & 762534361 \\
+6 & 240326393 & 1304067595 & 21 & 745702343 & 568109804 \\
+7 & -15537544 & 1676694082 & 22 & 789281519 & 595554016 \\
+8 & -19554696 & 1682589705 & 23 & -16218297 & 1677726344 \\
+9 & 496210384 & 522885660 & 24 & 1080589436 & 671297299 \\
+10 & 172740348 & 459232569 & 25 & 1035716110 & 657501849 \\
+11 & -38071127 & 77897739 & 26 & 1221940360 & 645761755 \\
+12 & -18949230 & 1681705401 & 27 & 9639406828 & 1615628784 \\
+13 & -590294206 & -1067751738 & 28 & 1248429450 & 648794106 \\
+14 & -864759151 & -1403870280 & 29 & 1222027907 & 645751937 \\
+15 & -949235394 & -1511858095 & 30 & 466111004 & 975266951 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For an independent elementary check of this witness, compute $D$ on all $\binom{30}{3}=4060$ unordered triples, then on each unordered endpoint pair and all other points; require both strict-sign counts to be 14 to record a halving line. No floating-point arithmetic is needed. The manuscript's accompanying \texttt{check\_witness.py} performs precisely these checks.
+
+\clearpage
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{aichholzer} O. Aichholzer, J. Garc\'ia, D. Orden and P. Ramos,
+New lower bounds for the number of $(\le k)$-edges and the rectilinear crossing number of $K_n$,
+\emph{Discrete Comput. Geom.} 38 (2007), 1--14.
+\href{https://doi.org/10.1007/s00454-007-1325-8}{doi:10.1007/s00454-007-1325-8}.
+\bibitem{abrego2012} B. M. \'Abrego, M. Cetina, S. Fern\'andez-Merchant, J. Lea\~nos and G. Salazar,
+On $(\le k)$-edges, crossings, and halving lines of geometric drawings of $K_n$,
+\emph{Discrete Comput. Geom.} 48 (2012), 192--215.
+\href{https://doi.org/10.1007/s00454-012-9403-y}{doi:10.1007/s00454-012-9403-y}.
+\bibitem{bereg} S. Bereg and M. Haghpanah,
+New algorithms and bounds for halving pseudolines,
+\emph{Discrete Appl. Math.} 319 (2022), 194--206.
+\href{https://doi.org/10.1016/j.dam.2021.05.029}{doi:10.1016/j.dam.2021.05.029}.
+\bibitem{abrego2008} B. M. \'Abrego, S. Fern\'andez-Merchant, J. Lea\~nos and G. Salazar,
+The maximum number of halving lines and the rectilinear crossing number of $K_n$ for $n\le27$,
+\emph{Electron. Notes Discrete Math.} 30 (2008), 261--266.
+\href{https://doi.org/10.1016/j.endm.2008.01.045}{doi:10.1016/j.endm.2008.01.045}.
+\bibitem{henriksson} A. Henriksson, A Counterexample to the Halving-Line Conjecture for Straight-Line Crossing Minimizers,
+Hexagon preprint 2612.07622v1 (25 December 2026).
+\url{https://hexagonmath.org/2612.07622v1}.
+\bibitem{salmaci} A. Salmaci, A 30-Point Counterexample to the Aichholzer--Garc\'ia--Orden--Ramos Conjecture,
+alphaXiv preprint (22 December 2026).
+\url{https://www.alphaxiv.org/abs/2612.halving-lines-crossing-number-counterexample}.
+\bibitem{jiang28} Jiang Sheng, The maximum number of halving lines on 28 points,
+Hexagon preprint 2612.09142v1 (2026).
+\url{https://hexagonmath.org/2612.09142v1}.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language,
+\emph{Automated Deduction---CADE 28}, LNCS 12699 (2021), 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\bibitem{mathlib} The Mathlib Community, The Lean mathematical library,
+\emph{CPP 2020}, 367--381.
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+\end{thebibliography}
+\end{document}
+

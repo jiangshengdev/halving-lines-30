@@ -1,0 +1,2 @@
+points=30 triples=4060 min_abs_det=3324552382
+halving_lines=70 ordered_pairs=140
