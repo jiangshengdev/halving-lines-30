@@ -1,36 +1,47 @@
-\documentclass[11pt,a4paper]{article}
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
-\usepackage[margin=23mm]{geometry}
-\usepackage{microtype}
-\usepackage[hidelinks]{hyperref}
-\usepackage{xcolor,fancyhdr}
-\definecolor{accent}{HTML}{193A50}
-\definecolor{graytext}{HTML}{52606B}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize\textsc{Discrete geometry}}
-\fancyhead[R]{\footnotesize Halving lines on 30 points}
-\fancyfoot[L]{\footnotesize\textcolor{graytext}{Research preprint -- draft for contributor review}}
-\fancyfoot[R]{\thepage}
-\setlength{\headheight}{15pt}
-\setlength{\parskip}{2pt}
-\setlength{\emergencystretch}{2em}
+\usepackage{lmodern}
+\pdfglyphtounicode{summationtext}{2211}
+\pdfglyphtounicode{summationdisplay}{2211}
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftBigg}{0028}
+\pdfglyphtounicode{parenrightBigg}{0029}
+\usepackage{amssymb,graphicx,booktabs,array,microtype}
+\usepackage[pdfencoding=auto,hidelinks]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\hypersetup{pdftitle={The maximum number of halving lines on 30 points},
+  pdfauthor={Jiang Sheng},
+  pdfsubject={A computer-assisted proof with a Lean 4 formalization},
+  pdfcreator={LaTeX},pdfproducer={pdfTeX}}
+\pagestyle{plain}
+\setcounter{secnumdepth}{1}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\newcommand{\lead}[1]{\noindent\textbf{#1}\enspace}
+\newcommand{\name}[1]{{\fontsize{8.7}{10.5}\selectfont\texttt{#1}}}
+\newcommand{\Guide}[1]{\par\smallskip\noindent{\small\raggedright\textit{Lean}\enspace #1\par}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\pos}[1]{\left(#1\right)_+}
-\newcommand{\src}[2]{\href{https://github.com/jiangshengdev/halving-lines-30/blob/e1664c055436df976706a2aee1c1f8eaae580ddc/#1}{\texttt{#2}}}
-\title{\textbf{The maximum number of halving lines on 30 points}\\[4pt]
-\large A computer-assisted proof with a Lean 4 formalization}
-\author{Jiang Sheng\\\small\href{mailto:jiangshengdev@outlook.com}{jiangshengdev@outlook.com}}
+\newcommand{\src}[2]{\href{https://github.com/jiangshengdev/halving-lines-30/blob/e1664c055436df976706a2aee1c1f8eaae580ddc/#1}{\name{#2}}}
+\title{The maximum number of halving lines on 30 points\\
+A computer-assisted proof with a Lean 4 formalization}
+\author{Jiang Sheng}
+\thanks{Email: \href{mailto:jiangshengdev@outlook.com}{jiangshengdev@outlook.com}}
 \date{28 December 2026 \quad (revised draft)}
+\keywords{Halving lines, allowable sequences, adjacent transpositions, discrete geometry, computer-assisted proof, Lean 4}
+\subjclass[2020]{52C30, 05A05, 68V15}
 \begin{document}
-\maketitle
 \begin{abstract}
 The maximum number of halving lines determined by 30 distinct points in the real plane with no three collinear is 70. We use Adam Henriksson's previously published integer configuration for attainment. To prove the matching upper bound, we pass to a larger class of reduced adjacent-transposition words, extract a three-interval window on 27 surviving labels, and use structural inequalities and finite certificates to exclude 71 or more central exchanges. The same maximum is obtained in length-435 adjacent-transposition lists reversing 30 labels. The argument and computer checks are formalized in Lean 4; an independent clean CI run has checked the exact theorem and its proof dependencies. This is an AI-generated mathematical development made under the direction of its human contributor. No human peer review or independent human verification of the proof has taken place.
 \end{abstract}
-\noindent\textbf{Keywords.} Halving lines, allowable sequences, adjacent transpositions, discrete geometry, computer-assisted proof, Lean 4.\\
-\textbf{MSC 2020.} 52C30; 05A05; 68V15.
+\maketitle
+\thispagestyle{plain}
 
 \section{Statement and context}
 For an even integer $n$, let $S\subset\mathbb R^2$ be a set of $n$ points in general position (no three collinear). A halving line is an affine line through two points of $S$ such that each of its open sides contains $(n-2)/2$ points. Denote the number of \emph{distinct affine lines} of this kind by $h(S)$ and their maximum by $H_n$. We count a line as its subset of the plane, not a choice of equation or orientation.
@@ -44,7 +55,7 @@ For all sets $S\subset\mathbb R^2$ of 30 distinct points in general position, $h
 For clarity, the formal statement \src{lean/Sharp/Exact.lean}{H30.halving\_lines\_30\_exact} asserts, in the notation of Lean's \texttt{IsGreatest}, the greatest element 70 of the set of possible cardinalities of finite line sets satisfying
 \[
  \ell\in\mathcal L \quad\Longleftrightarrow\quad
- \exists A,B,C\in\mathbb R:\ 
+ \exists A,B,C\in\mathbb R:\
  (A,B)\ne(0,0),\quad
  \ell=\{x:Ax_1+Bx_2+C=0\},
 \]
@@ -173,7 +184,7 @@ The implementation combines $W$ bounds with incompatible-cell checks rather than
 
 \subsection*{Positive free counts and the 273 endpoints}
 When $m>0$, the ordinary rectangles, row bounds and budget leave the following nine cases. The six-digit strings specify $(e_a,f_a,e_b,f_b,e_c,f_c)$ respectively in the source orientation.
-\begin{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}cccclrr@{}}
 \toprule
 $m$&$a$&$b$&$c$&low counts&vectors&cases\\\midrule
@@ -236,7 +247,7 @@ The result also determines the maximum number of occurrences of 15 in an adjacen
 
 \section{Reproducibility and scope of checks}
 The complete formalization and computational certificates are available in the \href{https://github.com/jiangshengdev/halving-lines-30}{public GitHub repository}. The immutable source snapshot is \href{https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc}{\nolinkurl{e1664c055436df976706a2aee1c1f8eaae580ddc}}. All statements and counts in this manuscript refer to this version. The 4.37.0 Lean toolchain \cite{lean} is pinned, as are all nine dependencies, including Mathlib \cite{mathlib} revision\par\noindent\smallskip\nolinkurl{b19a33db3379b26e9dd8e640ee93c4f0548fca0a}.\par The verifier first checks the file manifest, rebuilds in a clean temporary environment, generates the numerical proposals and verifies all proof modules. The receipt for 177 sharp modules includes 1,902 literal reads in 38 groups (3,123,400,320 bytes total). It checks the exact statement, lower bound, word bound and axiom reports, and replays the complete transitive proof dependencies of its roots with a fresh kernel environment at trust level zero. Three replay batches are required:
-\begin{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Batch&Theorem roots&Replayed declarations\\\midrule
@@ -265,7 +276,7 @@ The proposed license for this manuscript is Creative Commons Attribution 4.0 Int
 \appendix
 \section{Attaining coordinates}\label{app:q}
 Here are the 30 integer points of configuration Q from Henriksson's Appendix A \cite{henriksson}, in its row order. Coordinates are unaltered; their transcription to Lean and the exact count are checked in the above source. Attribution: Adam Henriksson, CC BY 4.0.
-\begin{center}\small
+\begin{center}\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}rrr@{\qquad}rrr@{}}
 \toprule
 $i$&$x_i$&$y_i$&$i$&$x_i$&$y_i$\\\midrule
@@ -289,8 +300,13 @@ $i$&$x_i$&$y_i$&$i$&$x_i$&$y_i$\\\midrule
 \end{center}
 For an independent elementary check of this witness, compute $D$ on all $\binom{30}{3}=4060$ unordered triples, then on each unordered endpoint pair and all other points; require both strict-sign counts to be 14 to record a halving line. No floating-point arithmetic is needed. The manuscript's accompanying \texttt{check\_witness.py} performs precisely these checks.
 
+
 \clearpage
-\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{3pt}
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
 \bibitem{aichholzer} O. Aichholzer, J. Garc\'ia, D. Orden and P. Ramos,
 New lower bounds for the number of $(\le k)$-edges and the rectilinear crossing number of $K_n$,
 \emph{Discrete Comput. Geom.} 38 (2007), 1--14.
@@ -311,7 +327,7 @@ The maximum number of halving lines and the rectilinear crossing number of $K_n$
 Hexagon preprint 2612.07622v1 (25 December 2026).
 \url{https://hexagonmath.org/2612.07622v1}.
 \bibitem{salmaci} A. Salmaci, A 30-Point Counterexample to the Aichholzer--Garc\'ia--Orden--Ramos Conjecture,
-alphaXiv preprint (22 December 2026).
+alphaXiv preprint (22 December 2026).\par\nobreak
 \url{https://www.alphaxiv.org/abs/2612.halving-lines-crossing-number-counterexample}.
 \bibitem{jiang28} Jiang Sheng, The maximum number of halving lines on 28 points,
 Hexagon preprint 2612.09142v1 (2026).
@@ -323,5 +339,5 @@ Hexagon preprint 2612.09142v1 (2026).
 \emph{CPP 2020}, 367--381.
 \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
 \end{thebibliography}
+\endgroup
 \end{document}
-
