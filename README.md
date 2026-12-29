@@ -6,6 +6,12 @@
 
 **Jiang Sheng** directed this AI-generated formalization. It has not undergone human peer review. See [roles and limitations](CONTRIBUTIONS.md), [MIT license](LICENSE), [attribution and third-party terms](NOTICE.md) and [citation metadata](CITATION.cff).
 
+## Paper and proof
+
+[Jiang Sheng](https://orcid.org/0009-0006-4414-2264), [The maximum number of halving lines on 30 points](https://hexagonmath.org/2612.10105v2), Hexagon 2612.10105v2, 29 December 2026. Read the [official PDF](https://hexagonmath.org/pdf/2612.10105v2) or the [author-compiled PDF](preprint/halving-lines.pdf). The [preprint directory](preprint/README.md) includes the [TeX source](preprint/halving-lines.tex), previous edition and [CC BY 4.0 terms](preprint/LICENSE.md).
+
+Cite the paper and the [proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc) separately. The MIT-licensed software version 1.0.0 identifies the historical formalization at `e1664c055436df976706a2aee1c1f8eaae580ddc`.
+
 ## Reproduce
 
 Use an isolated Linux x86-64 environment with Bash, Git, GNU coreutils, Python 3.12, a C++17 compiler, and the official Lean 4.37.0 Linux distribution (including Lake and leanc) on PATH. The verifier fetches pinned sources from GitHub. Budget several hours, 16 GiB of memory and at least 12 GiB of temporary disk in addition to the toolchain. From a clean checkout run
@@ -23,4 +29,4 @@ This command verifies the manifest, rebuilds from source in a fresh directory, g
 3. **Upper bound.** [Deletion](lean/H30/Deletion.lean) removes three labels. The [first bound](lean/H30.lean) is 71. Assuming 71, [balance](lean/Sharp/Balance.lean) and [group budgets](lean/Sharp/Split.lean) restrict the three arcs on 27 labels. [Case analysis](lean/Sharp/Cases.lean), [alignment](lean/Sharp/Align.lean) and [joining](lean/Sharp/JoinFinal.lean) connect actual events to the finite tests. [AllPrices](lean/Sharp/AllPrices.lean) assembles the bounds. `H30.word_upper70` holds for arbitrary sweeps, without assuming realizability or an initial partition.
 4. **Finite lists.** [`H30.Literal.list_exact`](word/ExactList.lean) gives the same maximum for the number of occurrences of 15 in a length-435 list of adjacent swaps reversing 30 labels. [FiniteReversal](word/FiniteReversal.lean) shows why the length and final positions suffice. This formulation shares the central upper bound.
 
-The proof uses checked-in small certificates and regenerates large numerical proposals. All their required inequalities are proved in Lean. Source comments sometimes name historical generators for already materialized declarations. No such generator is required beyond the ones included here. This snapshot contains no separate manuscript and makes no priority claim.
+The proof uses checked-in small certificates and regenerates large numerical proposals. All their required inequalities are proved in Lean. Source comments sometimes name historical generators for already materialized declarations. No such generator is required beyond the ones included here. The project makes no priority claim.
