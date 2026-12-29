@@ -6,6 +6,16 @@ Jiang Sheng · *A computer-assisted proof with a Lean 4 formalization* · [Hexag
 
 This Git edition applies the [H28 template](https://github.com/jiangshengdev/halving-lines-28/blob/90fa9aebb06d2fc2a28ffa7c8faeac55b18b3956/preprint/amsart-template.tex) to the 28 December 2026 manuscript. It preserves Jiang Sheng’s byline, mathematical text, citations, AI disclosures and [license and credits](LICENSE.md). Only the typesetting changed. No new Hexagon version was submitted. The canonical PDF above remains the platform-stamped publication.
 
+## Current Git edition
+
+The A4 layout keeps one-inch margins and centered page numbers. Setting `\footskip` to 24 pt moves the page numbers down by about 4.22 mm while keeping the text in place.
+
+| File | SHA-256 |
+| --- | --- |
+| [halving-lines.tex](halving-lines.tex) | `05bb8b97593a007a3977cb9c59ab6558dc8fcb77386f884d789ff88d2a087387` |
+| [halving-lines.pdf](halving-lines.pdf) | `f5bbaf9d74f08709b8ee22ff64d8cfdf90b996fad3f4d6e17f5a8b368c8e7804` |
+| [amsart-template.tex](amsart-template.tex) | `01e9e66f1938ee0d15c14d812e924a06d637930ae2eb2ca3241618faeb207f98` |
+
 ## Archived v1 files
 
 The unchanged files described in the license notice are preserved at commit `f814b4583e9823412574d6a0994ce9e0e39da641`.
