@@ -1,5 +1,11 @@
 # The maximum number of halving lines on 30 points
 
+**[Version 3 manuscript](preprint/halving-lines.pdf) · 1 January 2027** · [TeX and version history](preprint/README.md)
+
+This repository revision updates publication information and preserves the mathematics and [proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc). The preferred citation identifies the [published Hexagon v2](https://hexagonmath.org/2612.10105v2).
+
+For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-30/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
+
 **The maximum is 70.** Take 30 distinct points in the real plane with no three collinear. A halving line has 14 points in each open half-plane. The two remaining points lie on the line. Lines count as subsets of the plane, so changing the equation of a line never increases the count.
 
 [`H30.halving_lines_30_exact`](lean/Sharp/Exact.lean) states the result in Lean using `IsGreatest`. This proves both a universal upper bound and attainment. [Read the expanded statement and axiom report](audit/exact-audit.txt).
@@ -8,7 +14,7 @@
 
 ## Paper and proof
 
-[Jiang Sheng](https://orcid.org/0009-0006-4414-2264), [The maximum number of halving lines on 30 points](https://hexagonmath.org/2612.10105v2), Hexagon 2612.10105v2, 29 December 2026. Read the [official PDF](https://hexagonmath.org/pdf/2612.10105v2) or the [author-compiled PDF](preprint/halving-lines.pdf). The [preprint directory](preprint/README.md) includes the [TeX source](preprint/halving-lines.tex), previous edition and [CC BY 4.0 terms](preprint/LICENSE.md).
+[Jiang Sheng](https://orcid.org/0009-0006-4414-2264), [The maximum number of halving lines on 30 points](https://hexagonmath.org/2612.10105v2), Hexagon 2612.10105v2, 29 December 2026. Read the [official PDF](https://hexagonmath.org/pdf/2612.10105v2) or the [author-compiled v3 manuscript](preprint/halving-lines.pdf). The [preprint directory](preprint/README.md) includes the [TeX source](preprint/halving-lines.tex), previous edition and [CC BY 4.0 terms](preprint/LICENSE.md).
 
 Cite the paper and the [proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc) separately. The MIT-licensed software version 1.0.0 identifies the historical formalization at `e1664c055436df976706a2aee1c1f8eaae580ddc`.
 

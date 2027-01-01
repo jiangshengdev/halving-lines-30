@@ -1,9 +1,11 @@
 # Authorship and verification scope
 
+For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-30/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
+
 Jiang Sheng is the sole human author. He chose the problem, directed the work and requested independent checks. He reports that he cannot independently understand the proof or verify its correctness. The mathematical development, Lean code and documentation were generated with AI. No human peer review has taken place.
 
 * OpenAI Codex (GPT-6.3 Astra) developed the upper-bound argument and Lean proof, formalized the lower-bound witness, wrote the verification tools, and ported the project to Lean 4.37.0.
-* Claude Opus 5.6 and Gemini 4 Neon independently reviewed the mathematical argument for the original pinned proof. Claude also completed partitioned replays. It did not replay the full main batch in one process.
+* Claude Opus 5.6 and Gemini Neon independently reviewed the mathematical argument for the original pinned proof. Claude also completed partitioned replays. It did not replay the full main batch in one process. The numerical designation previously used for Gemini was not independently verified. The product labels do not establish exact backend builds.
 * A separate Codex run reproduced the original batches below. The theoretical reviews apply to the original proof. They do not certify this port.
 
 | Historical Lean 4.19.0 author and independent Codex checks | Theorem roots | Replayed declarations |

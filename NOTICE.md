@@ -10,7 +10,7 @@ The verification and transcription into Lean were done for this project.
 
 ## Reused code and certificates
 
-This work adapts the [H28 Lean code and verification tools](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05). That snapshot's [MIT grant](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/CONTRIBUTIONS.md#reuse) covers the code and computational certificates. Its entire [license notice](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/LICENSE), including Copyright (c) 2026 Jiang Sheng, is reproduced in [LICENSE](LICENSE). We retained the replay program and 18 binary price files, adapted the finite modules, and extended the build and verification procedures. No preprint is included.
+This work adapts the [H28 Lean code and verification tools](https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05). That snapshot's [MIT grant](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/CONTRIBUTIONS.md#reuse) covers the code and computational certificates. Its entire [license notice](https://github.com/jiangshengdev/halving-lines-28/blob/0142fc7493bbbba475e6475d66f8d9d518290e05/LICENSE), including Copyright (c) 2026 Jiang Sheng, is reproduced in [LICENSE](LICENSE). We retained the replay program and 18 binary price files, adapted the finite modules, and extended the build and verification procedures. The reused H28 material excludes the H28 preprint. The H30 paper has its [own license](preprint/LICENSE.md).
 
 ## Build dependencies
 

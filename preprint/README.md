@@ -1,10 +1,18 @@
 # The maximum number of halving lines on 30 points
 
-[Jiang Sheng](https://orcid.org/0009-0006-4414-2264) · *A computer-assisted proof with a Lean 4 formalization* · [Hexagon 2612.10105v2](https://hexagonmath.org/2612.10105v2) · 29 December 2026 · [Official PDF](https://hexagonmath.org/pdf/2612.10105v2) · [Official source](https://hexagonmath.org/src/2612.10105v2)
+**Version 3 · 1 January 2027** · [Jiang Sheng](https://orcid.org/0009-0006-4414-2264) (family name Jiang, given name Sheng)
 
-[Read the 10-page A4 edition](halving-lines.pdf) · [LaTeX source](halving-lines.tex) · [Reusable AMS template](amsart-template.tex)
+[Author-compiled PDF, 10 pages](halving-lines.pdf) · [Source](halving-lines.tex) · [AMS template](amsart-template.tex) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-This Git edition applies the [H28 template](https://github.com/jiangshengdev/halving-lines-28/blob/90fa9aebb06d2fc2a28ffa7c8faeac55b18b3956/preprint/amsart-template.tex) to the 28 December 2026 manuscript. It preserves Jiang Sheng’s byline, mathematical text, citations, AI disclosures and [license and credits](LICENSE.md). Version 2 updates the typesetting. The checked-in PDF is the author’s local compilation. Use the official PDF above for the platform-stamped copy. The paper has not undergone human peer review.
+This is the Git manuscript revision. The paper has not undergone human peer review. The mathematical results and [MIT-licensed proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc) are unchanged. The revision confirms the [CC BY 4.0 license](LICENSE.md), clarifies the limits of model identification and links the original [witness checker](anc/check_witness.py) and [receipt](anc/witness-receipt.txt). Both are also available as [v1 attachments](https://hexagonmath.org/src/2612.10105v1/files). The checker covers attainment only.
+
+For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-30/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
+
+## Published version 2
+
+[Hexagon 2612.10105v2](https://hexagonmath.org/2612.10105v2) · [Stamped PDF](https://hexagonmath.org/pdf/2612.10105v2) · [Submitted source](https://hexagonmath.org/src/2612.10105v2) · [Archived Git edition](https://github.com/jiangshengdev/halving-lines-30/tree/9fea781b2e24cf92905094c1d91bd1942c0ebe9d/preprint)
+
+Hexagon published v2 on 29 December 2026. The archive preserves the earlier author compilation without the platform stamp. Cite the published version and the exact proof revision separately.
 
 ## Current Git edition
 
@@ -12,8 +20,8 @@ The A4 layout keeps one-inch margins and centered page numbers. Setting `\footsk
 
 | File | SHA-256 |
 | --- | --- |
-| [halving-lines.tex](halving-lines.tex) | `05bb8b97593a007a3977cb9c59ab6558dc8fcb77386f884d789ff88d2a087387` |
-| [halving-lines.pdf](halving-lines.pdf) | `f5bbaf9d74f08709b8ee22ff64d8cfdf90b996fad3f4d6e17f5a8b368c8e7804` |
+| [halving-lines.tex](halving-lines.tex) | `b1163b65ebeb6831ff1f7e4cbdb8a22514d034de77ae76bf046792b04233cc5d` |
+| [halving-lines.pdf](halving-lines.pdf) | `4e51da20eca70099eb77a95de65abe483c6b0c2b51c9b62a6c76eb9680e9db26` |
 | [amsart-template.tex](amsart-template.tex) | `01e9e66f1938ee0d15c14d812e924a06d637930ae2eb2ca3241618faeb207f98` |
 
 ## Archived v1 files
