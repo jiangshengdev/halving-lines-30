@@ -4,15 +4,17 @@
 
 [Author-compiled PDF, 10 pages](halving-lines.pdf) · [Source](halving-lines.tex) · [AMS template](amsart-template.tex) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-This is the Git manuscript revision. The paper has not undergone human peer review. The mathematical results and [MIT-licensed proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc) are unchanged. The revision confirms the [CC BY 4.0 license](LICENSE.md), clarifies the limits of model identification and links the original [witness checker](anc/check_witness.py) and [receipt](anc/witness-receipt.txt). Both are also available as [v1 attachments](https://hexagonmath.org/src/2612.10105v1/files). The checker covers attainment only.
+[Hexagon 2612.10105v3](https://hexagonmath.org/2612.10105v3) · [Stamped PDF](https://hexagonmath.org/pdf/2612.10105v3) · [Published source](https://hexagonmath.org/src/2612.10105v3)
+
+Hexagon published version 3 on 1 January 2027. The PDF in this directory is the author compilation without the platform stamp. The paper has not undergone human peer review. The mathematical results and [MIT-licensed proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc) are unchanged. The revision confirms the [CC BY 4.0 license](LICENSE.md), clarifies the limits of model identification and links the original [witness checker](anc/check_witness.py) and [receipt](anc/witness-receipt.txt). Both are also available as [v1 attachments](https://hexagonmath.org/src/2612.10105v1/files). The checker covers attainment only.
 
 For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-30/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
 
-## Published version 2
+## Previous version 2
 
 [Hexagon 2612.10105v2](https://hexagonmath.org/2612.10105v2) · [Stamped PDF](https://hexagonmath.org/pdf/2612.10105v2) · [Submitted source](https://hexagonmath.org/src/2612.10105v2) · [Archived Git edition](https://github.com/jiangshengdev/halving-lines-30/tree/9fea781b2e24cf92905094c1d91bd1942c0ebe9d/preprint)
 
-Hexagon published v2 on 29 December 2026. The archive preserves the earlier author compilation without the platform stamp. Cite the published version and the exact proof revision separately.
+Hexagon published v2 on 29 December 2026. The archive preserves the earlier author compilation without the platform stamp. Cite version 3 and the exact proof revision separately.
 
 ## Current Git edition
 

@@ -22,8 +22,8 @@ Adam Henriksson supplied the previously published lower-bound construction throu
 
 ## Citation
 
-Cite [Jiang Sheng](https://orcid.org/0009-0006-4414-2264), [The maximum number of halving lines on 30 points](https://hexagonmath.org/2612.10105v2), Hexagon 2612.10105v2, 29 December 2026, for the paper. Cite Henriksson separately for configuration Q.
+Cite [Jiang Sheng](https://orcid.org/0009-0006-4414-2264), [The maximum number of halving lines on 30 points](https://hexagonmath.org/2612.10105v3), Hexagon 2612.10105v3, 1 January 2027, for the paper. Cite Henriksson separately for configuration Q.
 
-For the formalization used in the paper, cite the [proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc) at `e1664c055436df976706a2aee1c1f8eaae580ddc`. Software version 1.0.0 refers to that historical snapshot. Version 2 refers to the preprint. For another checkout, give its exact Git commit or the SHA-256 of its `SHA256SUMS`.
+For the formalization used in the paper, cite the [proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc) at `e1664c055436df976706a2aee1c1f8eaae580ddc`. Software version 1.0.0 refers to that historical snapshot. Version 3 refers to the preprint. For another checkout, give its exact Git commit or the SHA-256 of its `SHA256SUMS`.
 
 For a correction, identify the theorem, source location and reproducible issue. Omit account details and credentials.

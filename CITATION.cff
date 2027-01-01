@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "The repository manuscript is version 3. The preferred citation is for the published Hexagon version 2. Cite the paper and exact reproducible proof snapshot separately. Cite Henriksson separately for the construction."
+message: "The preferred citation is for the published Hexagon version 3. Cite the paper and exact reproducible proof snapshot separately. Cite Henriksson separately for the construction."
 type: software
 title: "The maximum number of halving lines on 30 points"
 authors:
@@ -24,14 +24,14 @@ preferred-citation:
       given-names: "Sheng"
       email: "jiangshengdev@outlook.com"
       orcid: "https://orcid.org/0009-0006-4414-2264"
-  year: 2026
-  month: 12
-  date-published: '2026-12-29'
-  version: '2'
+  year: 2027
+  month: 1
+  date-published: '2027-01-01'
+  version: '3'
   identifiers:
     - type: other
-      value: 'hexagon:2612.10105v2'
-  url: "https://hexagonmath.org/2612.10105v2"
+      value: 'hexagon:2612.10105v3'
+  url: "https://hexagonmath.org/2612.10105v3"
   license: CC-BY-4.0
 references:
   - type: generic
@@ -44,7 +44,7 @@ references:
     version: '3'
     year: 2027
     month: 1
-    url: "https://github.com/jiangshengdev/halving-lines-30/blob/main/preprint/halving-lines.pdf"
+    url: "https://github.com/jiangshengdev/halving-lines-30/blob/f2c5a676645fa73d81be687d531c678955a3384c/preprint/halving-lines.pdf"
     license: CC-BY-4.0
     notes: "Author manuscript dated 1 January 2027, Git edition. PDF SHA-256 4e51da20eca70099eb77a95de65abe483c6b0c2b51c9b62a6c76eb9680e9db26."
   - type: generic

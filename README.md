@@ -2,7 +2,7 @@
 
 **[Version 3 manuscript](preprint/halving-lines.pdf) · 1 January 2027** · [TeX and version history](preprint/README.md)
 
-This repository revision updates publication information and preserves the mathematics and [proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc). The preferred citation identifies the [published Hexagon v2](https://hexagonmath.org/2612.10105v2).
+This repository revision updates publication information and preserves the mathematics and [proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc). The preferred citation identifies the [published Hexagon v3](https://hexagonmath.org/2612.10105v3).
 
 For mathematical corrections or problems reproducing the proof, [open a GitHub issue](https://github.com/jiangshengdev/halving-lines-30/issues) or email [jiangshengdev@outlook.com](mailto:jiangshengdev@outlook.com). Include the paper version and section or the proof commit, command and diagnostic. Remove private details before posting.
 
@@ -14,7 +14,7 @@ For mathematical corrections or problems reproducing the proof, [open a GitHub i
 
 ## Paper and proof
 
-[Jiang Sheng](https://orcid.org/0009-0006-4414-2264), [The maximum number of halving lines on 30 points](https://hexagonmath.org/2612.10105v2), Hexagon 2612.10105v2, 29 December 2026. Read the [official PDF](https://hexagonmath.org/pdf/2612.10105v2) or the [author-compiled v3 manuscript](preprint/halving-lines.pdf). The [preprint directory](preprint/README.md) includes the [TeX source](preprint/halving-lines.tex), previous edition and [CC BY 4.0 terms](preprint/LICENSE.md).
+[Jiang Sheng](https://orcid.org/0009-0006-4414-2264), [The maximum number of halving lines on 30 points](https://hexagonmath.org/2612.10105v3), Hexagon 2612.10105v3, 1 January 2027. Read the [official PDF](https://hexagonmath.org/pdf/2612.10105v3) or the [author-compiled v3 manuscript](preprint/halving-lines.pdf). The [preprint directory](preprint/README.md) includes the [TeX source](preprint/halving-lines.tex), previous editions and [CC BY 4.0 terms](preprint/LICENSE.md).
 
 Cite the paper and the [proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc) separately. The MIT-licensed software version 1.0.0 identifies the historical formalization at `e1664c055436df976706a2aee1c1f8eaae580ddc`.
 
