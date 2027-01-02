@@ -1,5 +1,7 @@
 # The maximum number of halving lines on 30 points
 
+[![H30 clean verification v2](https://github.com/jiangshengdev/halving-lines-30/actions/workflows/verify-h30.yml/badge.svg?branch=main)](https://github.com/jiangshengdev/halving-lines-30/actions/workflows/verify-h30.yml) · Latest manual run on `main` (may predate HEAD)
+
 **[Version 3 manuscript](preprint/halving-lines.pdf) · 1 January 2027** · [TeX and version history](preprint/README.md)
 
 This repository revision updates publication information and preserves the mathematics and [proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc). The preferred citation identifies the [published Hexagon v3](https://hexagonmath.org/2612.10105v3).
