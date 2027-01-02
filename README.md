@@ -18,6 +18,10 @@ For mathematical corrections or problems reproducing the proof, [open a GitHub i
 
 Cite the paper and the [proof snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc) separately. The MIT-licensed software version 1.0.0 identifies the historical formalization at `e1664c055436df976706a2aee1c1f8eaae580ddc`.
 
+The Lean proof was committed on 28 December 2026. The [comparison snapshot](https://github.com/jiangshengdev/halving-lines-30/tree/1c1473c7e58907f65d8c978e1bf7a3b66f9650b9/lean) retains `Sharp.Exact` and repackages numerical certificates. The companion preprint explains the earlier proof. The statement in the [historical README](https://github.com/jiangshengdev/halving-lines-30/blob/1c1473c7e58907f65d8c978e1bf7a3b66f9650b9/README.md) that no paper accompanies the result is now out of date.
+
+The [updated source and comparison metadata](lean/formalization.yaml) describes the frozen comparison. Its `Solution` and `Challenge` modules belong to that snapshot. Use the commands below to reproduce the proof on `main`.
+
 ## Reproduce
 
 Use an isolated Linux x86-64 environment with Bash, Git, GNU coreutils, Python 3.12, a C++17 compiler, and the official Lean 4.37.0 Linux distribution (including Lake and leanc) on PATH. The verifier fetches pinned sources from GitHub. Budget several hours, 16 GiB of memory and at least 12 GiB of temporary disk in addition to the toolchain. From a clean checkout run

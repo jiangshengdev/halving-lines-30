@@ -1,0 +1,125 @@
+# Updated provenance for the frozen comparison at
+# https://github.com/jiangshengdev/halving-lines-30/tree/1c1473c7e58907f65d8c978e1bf7a3b66f9650b9/lean
+# Solution, Challenge and the alignment below refer to that tree, not main.
+version: "v0.4"
+project:
+  name: The maximum number of halving lines on 30 points
+  description: >-
+    The maximum number of distinct halving lines determined by 30 points
+    in the real plane with no three collinear is 70. Each counted line
+    has 14 points in each open half-plane. The lower bound uses Adam
+    Henriksson's integer configuration Q. For the upper bound, a rotating
+    projection reduces the problem to adjacent exchanges in a reversal.
+    Deleting three labels and counting the remaining exchanges leads to
+    finite inequalities checked in Lean.
+    This record describes the comparison at commit 1c1473c7e58907f65d8c978e1bf7a3b66f9650b9.
+  authors: ["Jiang Sheng"]
+  responsible_maintainers: ["Jiang Sheng"]
+  license: MIT
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52C10", "05D99"]
+sources:
+  - title: The maximum number of halving lines on 30 points
+    authors: ["Jiang Sheng"]
+    id: "https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc"
+    type: other
+    relationship: adapts
+    license: MIT
+    note: >-
+      The original Lean proof was committed on 28 December 2026.
+      The comparison retains Sharp.Exact and repackages numerical
+      certificates for independent checking.
+  - title: The maximum number of halving lines on 30 points
+    authors: ["Jiang Sheng"]
+    id: "https://hexagonmath.org/2612.10105v3"
+    type: paper
+    relationship: other
+    license: CC-BY-4.0
+    note: >-
+      This companion preprint explains the earlier Lean proof. Version 3
+      was published on 1 January 2027. The formalization was not derived
+      from the paper.
+  - title: A Counterexample to the Halving-Line Conjecture for Straight-Line Crossing Minimizers
+    authors: ["Adam Henriksson"]
+    id: "https://hexagonmath.org/2612.07622v1"
+    type: paper
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      Only the lower-bound witness is used. Appendix A, configuration Q,
+      supplies the 30 integer pairs, transcribed unchanged. The upper
+      bound does not come from this source. No endorsement is implied.
+  - title: The maximum number of halving lines on 28 points
+    authors: ["Jiang Sheng"]
+    id: "https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05"
+    type: other
+    relationship: adapts
+    license: MIT
+    note: >-
+      Reuses code and certificates under the upstream MIT grant.
+      The proof on 30 points requires further counting arguments and
+      separate finite bounds. The comparison layout and the bounded
+      numeral representation also adapt this earlier project.
+related_formalizations:
+  - id: "https://github.com/jiangshengdev/halving-lines-30/tree/e1664c055436df976706a2aee1c1f8eaae580ddc"
+    relationship: adapts
+    note: Same result and proof, with a self-contained Lake build and a separate Challenge.
+  - id: "https://github.com/jiangshengdev/halving-lines-28/tree/0142fc7493bbbba475e6475d66f8d9d518290e05"
+    relationship: builds-on
+    note: >-
+      Extends the deletion method and finite checks of the MIT-licensed
+      project credited to Halving Lines on 28 Points. See NOTICE.md on main.
+status:
+  scope: >-
+    The exact maximum for arbitrary sets of 30 real planar points in
+    general position. Both the universal bound and attainment are proved.
+    No restrictions on slopes or convex hulls are imposed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Developed the upper bound, formalized the argument and lower
+        witness, implemented the certificate generators and verification
+        tools, and prepared the Lean 4.37.0 port and Palomar files.
+      prompting_notes: >-
+        Jiang Sheng chose the problem, directed the work and requested
+        separate checks. The mathematics, code and documentation were
+        generated with AI.
+    - method: other
+      models: ["Claude Opus 5.6", "Gemini Neon"]
+      framework: Independent AI review
+      tool_setup: >-
+        Reviewed the argument for the original pinned proof. Claude also
+        ran partitioned checks. Neither review certifies the new packaging.
+  spend_usd: "not tracked"
+fidelity:
+  divergences: >-
+    No known difference from the real-plane theorem at the cited 30-point
+    commit. Lines are sets, so equivalent equations count once. The
+    deliberate hole in the separate Challenge is excluded from the
+    proof counts. No priority claim is made.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.6", "Gemini Neon", "OpenAI Codex"]
+  notes: >-
+    Independent AI reviews concern the original argument. A separate
+    Codex run reproduced the original three Lean 4.19.0 batches. Claude
+    did not replay the full main batch in one process. The sole human
+    author reports that he cannot independently understand or validate
+    the proof. No human peer review is claimed. The earlier 4.37.0
+    machine checks are documented separately from this comparison.
+alignment:
+  namespace: PalomarH30
+  statements:
+    - source: "H30.halving_lines_30_exact at the cited 30-point commit"
+      lean: PalomarH30.maximum
+      module: Solution
+      status: proved
+      note: The Solution applies the theorem in Sharp.Exact at its original type.
+acknowledgements: "Adam Henriksson for configuration Q and the Lean and Mathlib communities."
